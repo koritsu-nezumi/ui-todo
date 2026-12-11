@@ -2,7 +2,11 @@
 
 A complete, browser-only todo app written in a single TypeScript file with [Effect](https://effect.website) v4 and [Effect UI](https://ui.effect.website/). It persists data locally with PGlite (Postgres compiled to WebAssembly) stored in IndexedDB, uses typed hash routing, and models every expected failure as a typed domain error.
 
+The whole app lives in one file on purpose: I'm still working out how to split an Effect UI project into modules, so for now everything stays together, with `// MARK:` comments separating the sections.
+
 The project is meant as a reference for how the pieces of an Effect UI app fit together: schemas, services, layers, queries, commands, components, subscriptions and routing.
+
+**Live demo:** https://koritsu-nezumi.github.io/ui-todo/
 
 ## Features
 
@@ -30,16 +34,25 @@ The project is meant as a reference for how the pieces of an Effect UI app fit t
 
 ### Prerequisites
 
-- Node.js and a package manager (npm, pnpm or yarn)
+- [Bun](https://bun.sh)
 - A bundler that can serve a browser app, such as Vite
 - Tailwind CSS with the daisyUI plugin configured
 - A browser that allows site data (IndexedDB is required)
 
 ### Installation
 
+To run this repository locally:
+
 ```bash
-npm install effect @effect/sql-pglite @scure/base
-npm install -D tailwindcss daisyui
+bun install
+bun run dev
+```
+
+To add the dependencies to your own project:
+
+```bash
+bun add effect @effect/sql-pglite @scure/base
+bun add -d tailwindcss daisyui
 ```
 
 Make sure the installed versions of `effect` and `@effect/sql-pglite` match, since both track Effect v4.
@@ -167,4 +180,3 @@ const rows = await Effect.runPromise(
 
 - Data is stored per browser and per origin. Clearing site data deletes all todos.
 - There is no sync between devices.
-- The tsdoc of `App` refers to `launchFullTodo`, while the exported function is `launchApp`.
