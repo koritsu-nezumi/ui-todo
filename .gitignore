@@ -3,6 +3,7 @@ node_modules
 bun.lock
 
 # output
+dist
 out
 *.tgz
 
