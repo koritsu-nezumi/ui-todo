@@ -1,0 +1,26 @@
+{
+  "name": "ui-todo",
+  "private": true,
+  "type": "module",
+  "author": {
+    "name": "Koritsu Nezumi",
+    "url": "https://github.com/koritsu-nezumi"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "devDependencies": {},
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "@effect/sql-pglite": "^4.2.1",
+    "@scure/base": "^2.5.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "daisyui": "^5.8.3",
+    "effect": "^4.2.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.2"
+  }
+}
