@@ -157,6 +157,7 @@ const program = Effect.gen(function* () {
 const rows = await Effect.runPromise(
   program.pipe(Effect.provide(makeTodoDbLayer("memory://"))),
 );
+
 // rows contains the placeholder todo inserted by the migrations
 ```
 
