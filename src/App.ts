@@ -1311,7 +1311,7 @@ const AppMessage = UiSchema.TaggedEnum({
  * The root. It holds the route, which the router reports through a
  * Subscription, and renders the page for it.
  *
- * It requires the database operations, which {@link launchFullTodo} provides.
+ * It requires the database operations, which {@link launchApp} provides.
  * `Component.provide` only takes layers that can't fail, and opening the
  * database can, so the database is provided where the app is mounted.
  */
